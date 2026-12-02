@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerebro interactivo</title>
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+
+    <h1>Conceptos bíblicos</h1>
+    <p class="instruccion">Haz clic en cada sección para descubrir su significado.</p>
+
+    <svg class="cerebro" viewBox="0 0 400 300">
+
+        <defs>
+            <clipPath id="formaCerebro">
+                <path d="
+                    M70 160 C35 145 40 105 70 90
+                    C65 55 105 35 135 55
+                    C155 25 195 30 210 55
+                    C240 25 280 45 285 75
+                    C325 65 350 95 335 125
+                    C365 150 345 185 320 190
+                    C320 225 285 245 255 225
+                    C230 255 195 245 180 225
+                    C150 250 115 230 115 205
+                    C85 210 60 190 70 160 Z"/>
+            </clipPath>
+        </defs>
+
+        <g clip-path="url(#formaCerebro)">
+
+            <a href="#" class="zona frontal" data-info="pecado">
+                <path d="M30 20 H160 V280 H30 Z"/>
+            </a>
+
+            <a href="#" class="zona parietal" data-info="iniquidad">
+                <path d="M160 20 H275 V280 H160 Z"/>
+            </a>
+
+            <a href="#" class="zona occipital" data-info="transgresion">
+                <path d="M275 20 H400 V280 H275 Z"/>
+            </a>
+
+        </g>
+
+        <path class="contorno" d="
+            M70 160 C35 145 40 105 70 90
+            C65 55 105 35 135 55
+            C155 25 195 30 210 55
+            C240 25 280 45 285 75
+            C325 65 350 95 335 125
+            C365 150 345 185 320 190
+            C320 225 285 245 255 225
+            C230 255 195 245 180 225
+            C150 250 115 230 115 205
+            C85 210 60 190 70 160 Z"/>
+
+        <g class="detalles">
+            <path d="M90 90 Q120 65 145 95 T155 135"/>
+            <path d="M85 145 Q115 120 140 155 T150 190"/>
+            <path d="M115 205 Q140 180 155 210"/>
+            <path d="M180 70 Q210 90 190 120 T210 150"/>
+            <path d="M175 165 Q205 140 225 170 T240 205"/>
+            <path d="M205 220 Q230 195 250 220"/>
+            <path d="M280 95 Q305 75 320 110"/>
+            <path d="M270 145 Q300 120 320 155 T320 180"/>
+            <path d="M275 205 Q300 180 315 205"/>
+        </g>
+
+        <g class="nombres">
+            <text x="105" y="145">PECADO</text>
+            <text x="215" y="145">INIQUIDAD</text>
+            <text x="310" y="145">TRANSGRESIÓN</text>
+        </g>
+
+    </svg>
+
+    <!-- BOLETÍN INFORMATIVO -->
+    <div id="boletin" class="boletin oculto">
+
+        <button id="cerrar" class="cerrar">✕</button>
+
+        <span id="etiqueta">INFORMACIÓN</span>
+
+        <h2 id="titulo"></h2>
+
+        <p id="significado"></p>
+
+        <h3>Características</h3>
+        <p id="caracteristicas"></p>
+
+        <h3>Ejemplo</h3>
+        <p id="ejemplo"></p>
+
+        <h3>Reflexión</h3>
+        <p id="reflexion"></p>
+
+    </div>
+
+    <script src="./js/main.js"></script>
+
+</body>
+</html>

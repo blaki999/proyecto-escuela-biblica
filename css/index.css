@@ -1,0 +1,175 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101020;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 15px;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+h1 {
+    font-size: clamp(24px, 5vw, 38px);
+    text-align: center;
+    color: white;
+    text-shadow: 0 0 15px #a855f7;
+}
+
+.instruccion {
+    color: #ccc;
+    text-align: center;
+}
+
+.cerebro {
+    width: min(1000px, 95vw);
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 0 15px #ffffff30);
+}
+
+.frontal {
+    fill: #3498db;
+}
+
+.parietal {
+    fill: #a855f7;
+}
+
+.occipital {
+    fill: #ff579a;
+}
+
+.zona {
+    cursor: pointer;
+    transition: filter .3s;
+}
+
+.zona:hover {
+    filter: brightness(1.4);
+}
+
+.contorno {
+    fill: none;
+    stroke: white;
+    stroke-width: 4;
+    pointer-events: none;
+}
+
+.detalles {
+    fill: none;
+    stroke: #25203a;
+    stroke-width: 3;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+.nombres text {
+    font-size: 13px;
+    font-weight: bold;
+    fill: white;
+    text-anchor: middle;
+    pointer-events: none;
+    transition: font-size .3s;
+}
+
+.cerebro:has(.frontal:hover) .nombres text:nth-child(1),
+.cerebro:has(.parietal:hover) .nombres text:nth-child(2),
+.cerebro:has(.occipital:hover) .nombres text:nth-child(3) {
+    font-size: 17px;
+}
+
+/* BOLETÍN */
+
+.boletin {
+    position: relative;
+    width: min(550px, 95%);
+    padding: 30px;
+    background: #20203b;
+    border: 2px solid #a855f7;
+    border-radius: 18px;
+    box-shadow: 0 0 25px #a855f755;
+    animation: aparecer .3s ease;
+}
+
+.oculto {
+    display: none;
+}
+
+#etiqueta {
+    color: #c084fc;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.boletin h2 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.boletin h3 {
+    color: #d8a6ff;
+    margin: 18px 0 7px;
+}
+
+.boletin p {
+    color: #ddd;
+    line-height: 1.6;
+}
+
+.cerrar {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    background: #a855f7;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.cerrar:hover {
+    background: #ff579a;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .boletin {
+        padding: 25px 18px;
+    }
+
+    .boletin h2 {
+        font-size: 23px;
+    }
+
+    .nombres text {
+        font-size: 11px;
+    }
+}
